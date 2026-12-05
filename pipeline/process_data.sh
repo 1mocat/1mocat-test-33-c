@@ -1,10 +1,13 @@
 #!/bin/bash
 # Data processing script
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+OUTPUT_DIR="$SCRIPT_DIR/output"
+
 # Check if input data exists
-if [ -f "/data/output/raw_data.txt" ]; then
+if [ -f "$OUTPUT_DIR/raw_data.txt" ]; then
     # Process the data
-    cat /data/output/raw_data.txt | tr 'a-z' 'A-Z' > /data/output/processed_data.txt
+    cat "$OUTPUT_DIR/raw_data.txt" | tr 'a-z' 'A-Z' > "$OUTPUT_DIR/processed_data.txt"
     echo "Data processed successfully!"
     exit 0
 else
